@@ -1,0 +1,243 @@
+/* =============================================
+   NOSOTROS.CSS — Sección "Sobre nosotros"
+   Hey Wappa! Landing Page
+   ============================================= */
+
+.nosotros {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #fff5f9 0%, #fffef0 50%, #f0fdf9 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decoraciones de fondo */
+.nosotros::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: rgba(254, 108, 169, 0.06);
+  top: -100px;
+  right: -100px;
+  pointer-events: none;
+}
+
+.nosotros::after {
+  content: '';
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(125, 232, 200, 0.1);
+  bottom: -60px;
+  left: -60px;
+  pointer-events: none;
+}
+
+/* --- Layout --- */
+.nosotros__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Visual izquierdo --- */
+.nosotros__visual {
+  position: relative;
+}
+
+.nosotros__img-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+.nosotros__img-item {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.nosotros__img-item:first-child {
+  grid-row: 1 / 3;
+  border-radius: var(--radius-xl);
+}
+
+.nosotros__img-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 2.5rem;
+  color: rgba(255,255,255,0.9);
+  font-weight: 700;
+  font-family: var(--font-body);
+}
+
+.nosotros__img-placeholder span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+.nosotros__img-item:nth-child(1) .nosotros__img-placeholder {
+  background: linear-gradient(160deg, var(--pink) 0%, var(--pink-dark) 100%);
+  min-height: 320px;
+}
+
+.nosotros__img-item:nth-child(2) .nosotros__img-placeholder {
+  background: linear-gradient(160deg, var(--yellow) 0%, var(--coral) 100%);
+  min-height: 145px;
+  font-size: 2rem;
+}
+
+.nosotros__img-item:nth-child(3) .nosotros__img-placeholder {
+  background: linear-gradient(160deg, var(--mint) 0%, #4ac9a8 100%);
+  min-height: 145px;
+  font-size: 2rem;
+}
+
+/* Sticker flotante */
+.nosotros__sticker {
+  position: absolute;
+  bottom: 24px;
+  left: -20px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-hover);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+  animation: float 5s ease-in-out infinite;
+}
+
+.nosotros__sticker-icon {
+  font-size: 1.8rem;
+  width: 48px;
+  height: 48px;
+  background: rgba(254, 108, 169, 0.1);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nosotros__sticker strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--black);
+  font-weight: 700;
+}
+
+.nosotros__sticker span {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+/* --- Contenido derecho --- */
+.nosotros__content {}
+
+.nosotros__title {
+  margin-bottom: 20px;
+}
+
+.nosotros__title em {
+  font-style: normal;
+  color: var(--pink);
+}
+
+.nosotros__text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+  margin-bottom: 16px;
+}
+
+/* --- Valores --- */
+.nosotros__valores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 32px 0;
+}
+
+.nosotros__valor {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-bounce);
+  border: 2px solid transparent;
+}
+
+.nosotros__valor:hover {
+  border-color: rgba(254, 108, 169, 0.2);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.nosotros__valor-icon {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.nosotros__valor-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 4px;
+}
+
+.nosotros__valor-desc {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .nosotros__inner {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .nosotros__img-grid {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .nosotros__img-item:nth-child(1) .nosotros__img-placeholder {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nosotros {
+    padding: 72px 0;
+  }
+
+  .nosotros__valores {
+    grid-template-columns: 1fr;
+  }
+
+  .nosotros__sticker {
+    left: 0;
+    bottom: -24px;
+  }
+}

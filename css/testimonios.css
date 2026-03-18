@@ -1,0 +1,234 @@
+/* =============================================
+   TESTIMONIOS.CSS — Reseñas de clientes
+   Hey Wappa! Landing Page
+   ============================================= */
+
+.testimonios {
+  padding: 100px 0;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Patrón punteado de fondo */
+.testimonios::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(254,108,169,0.08) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+/* --- Header --- */
+.testimonios__header {
+  text-align: center;
+  margin-bottom: 64px;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonios__header .section-subtitle {
+  margin: 0 auto;
+}
+
+/* --- Puntuación general --- */
+.testimonios__rating-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.testimonios__stars {
+  font-size: 1.3rem;
+  color: var(--yellow);
+  filter: drop-shadow(0 0 4px rgba(255,224,102,0.5));
+}
+
+.testimonios__rating-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.testimonios__rating-total {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+/* --- Grid --- */
+.testimonios__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Card destacada */
+.testimonios__grid .testimonio-card:nth-child(2) {
+  transform: translateY(-16px);
+}
+
+/* --- Card individual --- */
+.testimonio-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-bounce);
+  border: 2px solid var(--gray);
+  position: relative;
+}
+
+.testimonio-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(254, 108, 169, 0.2);
+}
+
+/* Comilla decorativa */
+.testimonio-card::before {
+  content: '"';
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: rgba(254, 108, 169, 0.15);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Estrellas */
+.testimonio-card__stars {
+  font-size: 1rem;
+  color: var(--yellow);
+  margin-bottom: 14px;
+  display: flex;
+  gap: 2px;
+}
+
+/* Texto */
+.testimonio-card__text {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--text);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+/* Producto mencionado */
+.testimonio-card__product {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--pink);
+  background: rgba(254, 108, 169, 0.08);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: 20px;
+}
+
+/* Separador */
+.testimonio-card__divider {
+  height: 1px;
+  background: var(--gray);
+  margin-bottom: 16px;
+}
+
+/* Autor */
+.testimonio-card__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonio-card__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--white);
+}
+
+.testimonio-card__name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--black);
+  display: block;
+}
+
+.testimonio-card__location {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+/* Verificado */
+.testimonio-card__verified {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--mint);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* --- CTA inferior --- */
+.testimonios__cta {
+  text-align: center;
+  margin-top: 56px;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonios__cta p {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  color: var(--text-soft);
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .testimonios__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .testimonios__grid .testimonio-card:nth-child(2) {
+    transform: translateY(0);
+  }
+
+  .testimonios__grid .testimonio-card:nth-child(3) {
+    grid-column: 1 / -1;
+    max-width: 460px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .testimonios {
+    padding: 72px 0;
+  }
+
+  .testimonios__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonios__grid .testimonio-card:nth-child(3) {
+    max-width: none;
+  }
+}

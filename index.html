@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hey Wappa! — Bolsas, cosméticos y accesorios en Puruándiro, Michoacán. Tu estilo, tu energía, tu Wappa." />
+  <meta name="theme-color" content="#fe6ca9" />
+  <title>Hey Wappa! — Tu estilo, tu energía, tu Wappa</title>
+  <meta property="og:title" content="Hey Wappa!" />
+  <meta property="og:description" content="Tu estilo, tu energía, tu Wappa. Bolsas, cosméticos y accesorios en Puruándiro, Michoacán." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="img/logo.png" />
+
+  <!-- Font Awesome Free 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/productos.css" />
+  <link rel="stylesheet" href="css/nosotros.css" />
+  <link rel="stylesheet" href="css/testimonios.css" />
+  <link rel="stylesheet" href="css/contacto.css" />
+
+  <style>
+    [data-reveal] {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    [data-reveal="left"]  { transform: translateX(-28px); }
+    [data-reveal="right"] { transform: translateX(28px); }
+    [data-reveal="left"].is-visible,
+    [data-reveal="right"].is-visible { transform: translateX(0); }
+    [data-reveal="scale"] { transform: scale(0.9); }
+    [data-reveal="scale"].is-visible { transform: scale(1); }
+
+    .cursor-dot {
+      position: fixed; top: 0; left: 0; width: 12px; height: 12px;
+      background: var(--pink); border-radius: 50%; pointer-events: none;
+      z-index: 9999; transition: width .2s, height .2s, background .2s;
+      mix-blend-mode: multiply;
+    }
+    .cursor-dot--hover { width: 28px; height: 28px; background: rgba(254,108,169,0.4); }
+
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(to right, var(--pink), var(--yellow));
+      z-index: 9998; width: 0%; transition: width 0.1s linear;
+    }
+
+    /* Logo en navbar */
+    .navbar__logo img { height: 44px; width: auto; object-fit: contain; }
+    .navbar.scrolled .navbar__logo img { height: 36px; }
+
+    /* Hero imagen real */
+    .hero__img-real {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 48% 52% 60% 40% / 40% 44% 56% 60%;
+      box-shadow: var(--shadow-hover);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    /* Íconos decorativos hero (FA en lugar de emojis) */
+    .hero__deco { font-size: 1.6rem; color: var(--pink); }
+    .hero__deco--1 { color: var(--yellow); }
+    .hero__deco--2 { color: var(--pink-light); }
+    .hero__deco--3 { color: var(--pink); }
+    .hero__deco--4 { color: var(--mint); }
+    .hero__deco--5 { color: var(--yellow); }
+
+    /* Card íconos hero */
+    .hero__card-icon i { font-size: 1.2rem; }
+
+    /* Wish button con FA */
+    .producto-card__wish i { font-size: 1rem; }
+    .producto-card__wish.active i { color: var(--pink); }
+    .producto-card__btn i { font-size: 1rem; }
+
+    /* Flecha "Ver todo" */
+    .btn-arrow-icon { margin-left: 6px; }
+
+    /* Mapa */
+    .contacto__map {
+      border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: var(--shadow-card); margin-top: 24px;
+      border: 2px solid rgba(254,108,169,0.15);
+    }
+    .contacto__map iframe { width: 100%; height: 220px; border: none; display: block; }
+
+    /* Red teléfono */
+    .contacto__red--telefono .contacto__red-icon { background: var(--pink); color: white; }
+
+    /* Sticker hero solo texto */
+    .hero__sticker { font-size: 0.6rem; }
+
+    /* Íconos en section-tag, filtros y nav */
+    .section-tag i,
+    .navbar__link i,
+    .productos__filter-btn i,
+    .btn-primary i,
+    .btn-outline i { margin-right: 5px; }
+
+    /* Footer social buttons */
+    .footer__social-btn i { font-size: 1rem; }
+
+    /* Contacto red arrow */
+    .contacto__red-arrow i { font-size: 1rem; }
+
+    /* Valor icons */
+    .nosotros__valor-icon i { font-size: 1.4rem; color: var(--pink); }
+    .nosotros__sticker-icon i { font-size: 1.4rem; color: var(--pink); }
+
+    /* Testimonio verified */
+    .testimonio-card__verified i { color: var(--mint); margin-right: 4px; }
+
+    /* Extras contacto */
+    .contacto__extra-icon i { font-size: 1.4rem; color: var(--pink); }
+
+    /* Badge dot pulsante */
+    .hero__badge-dot { animation: pulse-ring 1.5s ease-out infinite; }
+
+    /* Marquee FA icons */
+    .marquee-icon { margin: 0 4px; color: rgba(255,255,255,0.6); font-size: .8rem; }
+  </style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<header class="navbar" id="navbar">
+  <div class="container">
+    <nav class="navbar__inner">
+      <a href="#inicio" class="navbar__logo" aria-label="Hey Wappa! inicio">
+        <img src="img/logo.png" alt="Hey Wappa! logo" />
+      </a>
+
+      <ul class="navbar__links">
+        <li><a href="#productos" class="navbar__link"><i class="fa-solid fa-bag-shopping"></i>Productos</a></li>
+        <li><a href="#nosotros"  class="navbar__link"><i class="fa-solid fa-heart"></i>Nosotros</a></li>
+        <li><a href="#reseñas"   class="navbar__link"><i class="fa-solid fa-star"></i>Reseñas</a></li>
+        <li><a href="#contacto"  class="navbar__link"><i class="fa-solid fa-envelope"></i>Contacto</a></li>
+      </ul>
+
+      <div class="navbar__cta">
+        <a href="tel:4381127005" class="btn-primary">
+          <i class="fa-solid fa-phone"></i> Llámanos
+        </a>
+      </div>
+
+      <button class="navbar__hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+
+  <nav class="navbar__mobile-menu" id="mobile-menu">
+    <a href="#productos" class="navbar__link"><i class="fa-solid fa-bag-shopping"></i> Productos</a>
+    <a href="#nosotros"  class="navbar__link"><i class="fa-solid fa-heart"></i> Nosotros</a>
+    <a href="#reseñas"   class="navbar__link"><i class="fa-solid fa-star"></i> Reseñas</a>
+    <a href="#contacto"  class="navbar__link"><i class="fa-solid fa-envelope"></i> Contacto</a>
+    <a href="tel:4381127005" class="btn-primary"><i class="fa-solid fa-phone"></i> Llámanos</a>
+  </nav>
+</header>
+
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero" id="inicio">
+  <div class="hero__blob hero__blob--1"></div>
+  <div class="hero__blob hero__blob--2"></div>
+  <div class="hero__blob hero__blob--3"></div>
+
+  <!-- Íconos flotantes decorativos -->
+  <span class="hero__deco hero__deco--1"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+  <span class="hero__deco hero__deco--2"><i class="fa-solid fa-star"></i></span>
+  <span class="hero__deco hero__deco--3"><i class="fa-solid fa-pump-soap"></i></span>
+  <span class="hero__deco hero__deco--4"><i class="fa-solid fa-bag-shopping"></i></span>
+  <span class="hero__deco hero__deco--5"><i class="fa-solid fa-heart"></i></span>
+
+  <div class="container">
+    <div class="hero__inner">
+      <div class="hero__content">
+        <div class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          <i class="fa-solid fa-sparkles" style="color:var(--pink);margin-right:6px;"></i>
+          ¡Nuevos productos disponibles!
+        </div>
+
+        <h1 class="hero__title">
+          Tu moda,<br />
+          tu actitud,<br />
+          <span class="hero__title-highlight">tu Wappa</span>
+        </h1>
+
+        <p class="hero__desc">
+          Bolsas, cosméticos y accesorios pensados para mujeres que se atreven a brillar.
+          ¡Visítanos en Puruándiro, Michoacán o escríbenos para más info!
+        </p>
+
+        <div class="hero__actions">
+          <a href="#productos" class="btn-primary">
+            <i class="fa-solid fa-bag-shopping"></i> Ver colección
+          </a>
+          <a href="#contacto" class="btn-outline">
+            <i class="fa-solid fa-location-dot"></i> ¿Dónde estamos?
+          </a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <span class="hero__stat-number" data-counter="200" data-suffix="+">0+</span>
+            <span class="hero__stat-label">Clientas felices</span>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-number" data-counter="300" data-suffix="+">0+</span>
+            <span class="hero__stat-label">Productos</span>
+          </div>
+          <div class="hero__stat">
+            <span class="hero__stat-number" data-counter="5" data-suffix="★">0★</span>
+            <span class="hero__stat-label">Calificación</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__img-wrap">
+          <img class="hero__img-real" src="img/bolsa-rosa-grenobil.jpeg" alt="Bolsa Hey Wappa!" />
+
+          <div class="hero__card hero__card--2">
+            <div class="hero__card-icon"><i class="fa-solid fa-star"></i></div>
+            <div class="hero__card-text">
+              <strong>+300 productos</strong>
+              <span>¡Todas de calidad!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════ MARQUEE ═══════════════════ -->
+<section style="background:var(--pink);padding:18px 0;overflow:hidden;">
+  <div style="display:flex;gap:40px;animation:marquee 20s linear infinite;white-space:nowrap;align-items:center;">
+    <span style="font-family:var(--font-display);font-weight:700;color:#fff;font-size:.9rem;letter-spacing:.08em;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-bag-shopping"></i> BOLSAS</span>
+    <i class="fa-solid fa-star marquee-icon"></i>
+    <span style="font-family:var(--font-display);font-weight:700;color:#fff;font-size:.9rem;letter-spacing:.08em;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-pump-soap"></i> COSMÉTICOS</span>
+    <i class="fa-solid fa-star marquee-icon"></i>
+    <span style="font-family:var(--font-display);font-weight:700;color:#fff;font-size:.9rem;letter-spacing:.08em;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-clock"></i> ACCESORIOS</span>
+    <i class="fa-solid fa-star marquee-icon"></i>
+    <span style="font-family:var(--font-display);font-weight:700;color:#fff;font-size:.9rem;letter-spacing:.08em;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-mug-hot"></i> TERMOS</span>
+    <i class="fa-solid fa-star marquee-icon"></i>
+    <span style="font-family:var(--font-display);font-weight:700;color:#fff;font-size:.9rem;letter-spacing:.08em;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-gift"></i> REGALOS</span>
+    <i class="fa-solid fa-star marquee-icon"></i>
+    <!-- duplicado -->
+    <span style="font-family:var(--font-display);font-weight:700;color:#fff;font-size:.9rem;letter-spacing:.08em;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-bag-shopping"></i> BOLSAS</span>
+    <i class="fa-solid fa-star marquee-icon"></i>
+    <span style="font-family:var(--font-display);font-weight:700;color:#fff;font-size:.9rem;letter-spacing:.08em;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-pump-soap"></i> COSMÉTICOS</span>
+    <i class="fa-solid fa-star marquee-icon"></i>
+    <span style="font-family:var(--font-display);font-weight:700;color:#fff;font-size:.9rem;letter-spacing:.08em;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-clock"></i> ACCESORIOS</span>
+    <i class="fa-solid fa-star marquee-icon"></i>
+    <span style="font-family:var(--font-display);font-weight:700;color:#fff;font-size:.9rem;letter-spacing:.08em;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-mug-hot"></i> TERMOS</span>
+    <i class="fa-solid fa-star marquee-icon"></i>
+    <span style="font-family:var(--font-display);font-weight:700;color:#fff;font-size:.9rem;letter-spacing:.08em;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-gift"></i> REGALOS</span>
+    <i class="fa-solid fa-star marquee-icon"></i>
+  </div>
+  <style>@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}</style>
+</section>
+
+
+<!-- ═══════════════════ PRODUCTOS ═══════════════════ -->
+<section class="productos" id="productos">
+  <div class="container">
+    <div class="productos__header">
+      <div class="productos__header-left">
+        <span class="section-tag" data-reveal data-delay="0">
+          <i class="fa-solid fa-bag-shopping"></i> Catálogo
+        </span>
+        <h2 class="section-title" data-reveal data-delay="80">Lo que todas<br/>están amando</h2>
+        <p class="section-subtitle" data-reveal data-delay="150">Piezas únicas seleccionadas con amor y estilo. ¡Visítanos y enamórate!</p>
+      </div>
+      <a href="#contacto" class="btn-outline" data-reveal="right" data-delay="200">
+        Ver todo <i class="fa-solid fa-arrow-right btn-arrow-icon"></i>
+      </a>
+    </div>
+
+    <div class="productos__filters" data-reveal data-delay="100">
+      <button class="productos__filter-btn active" data-filter="todo">
+        <i class="fa-solid fa-border-all"></i> Todos
+      </button>
+      <button class="productos__filter-btn" data-filter="bolsas">
+        <i class="fa-solid fa-bag-shopping"></i> Bolsas
+      </button>
+      <button class="productos__filter-btn" data-filter="cosmeticos">
+        <i class="fa-solid fa-pump-soap"></i> Cosméticos
+      </button>
+      <button class="productos__filter-btn" data-filter="accesorios">
+        <i class="fa-solid fa-clock"></i> Accesorios
+      </button>
+      <button class="productos__filter-btn" data-filter="termos">
+        <i class="fa-solid fa-mug-hot"></i> Termos
+      </button>
+    </div>
+
+    <div class="productos__grid">
+
+      <!-- Bolsa azul-café -->
+      <article class="producto-card" data-category="bolsas" data-reveal data-delay="0">
+        <span class="producto-card__badge producto-card__badge--nuevo">Nuevo</span>
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/bolsa-azul-cafe.jpeg" alt="Bolsa azul con café" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Bolsas</span>
+          <h3 class="producto-card__name">Bolsa Bicolor Azul & Café</h3>
+          <p class="producto-card__desc">Elegante combinación bicolor con herrajes dorados. Perfecta para cualquier ocasión.</p>
+        </div>
+      </article>
+
+      <!-- Mochila rosa -->
+      <article class="producto-card" data-category="bolsas" data-reveal data-delay="60">
+        <span class="producto-card__badge producto-card__badge--popular">Popular</span>
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/mochila-rosa.jpeg" alt="Mochila rosa palo" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Bolsas</span>
+          <h3 class="producto-card__name">Mochila Rosa Palo</h3>
+          <p class="producto-card__desc">Espaciosa y con múltiples compartimentos. Ideal para el día a día.</p>
+        </div>
+      </article>
+
+      <!-- Set monograma -->
+      <article class="producto-card" data-category="bolsas" data-reveal data-delay="120">
+        <span class="producto-card__badge">Set 3 pzas</span>
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/set-monograma.jpeg" alt="Set de bolsas monograma" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Bolsas</span>
+          <h3 class="producto-card__name">Set Monograma 3 Piezas</h3>
+          <p class="producto-card__desc">Mochila, bolsa cruzada y cartera coordinadas. ¡El combo perfecto!</p>
+        </div>
+      </article>
+
+      <!-- Bolsa blanca Unibella -->
+      <article class="producto-card" data-category="bolsas" data-reveal data-delay="0">
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/bolsa-blanca.jpeg" alt="Bolsa blanca Unibella" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Bolsas</span>
+          <h3 class="producto-card__name">Bolsa Blanca Unibella</h3>
+          <p class="producto-card__desc">Crossbody minimalista. Clásica y versátil para cualquier look.</p>
+          <div class="producto-card__footer">
+            <span class="producto-card__price">$299</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bolsa rosa Grenobil -->
+      <article class="producto-card" data-category="bolsas" data-reveal data-delay="60">
+        <span class="producto-card__badge producto-card__badge--nuevo">Nuevo</span>
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/bolsa-rosa-grenobil.jpeg" alt="Bolsa rosa Grenobil" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Bolsas</span>
+          <h3 class="producto-card__name">Bolsa Rosa Grenobil</h3>
+          <p class="producto-card__desc">Diseño estructurado con acabado suave. Ideal para looks románticos.</p>
+          <div class="producto-card__footer">
+            <span class="producto-card__price">$299</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bolsa camel crossbody -->
+      <article class="producto-card" data-category="bolsas" data-reveal data-delay="120">
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/bolsa-camel.jpeg" alt="Bolsa camel crossbody" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Bolsas</span>
+          <h3 class="producto-card__name">Crossbody Camel Deyce</h3>
+          <p class="producto-card__desc">Bolsa compacta color camel con múltiples bolsillos con zipper.</p>
+          <div class="producto-card__footer">
+            <span class="producto-card__price">$299</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bolsa plateada -->
+      <article class="producto-card" data-category="bolsas" data-reveal data-delay="0">
+        <span class="producto-card__badge producto-card__badge--popular">Tendencia</span>
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/bolsa-plateada.jpeg" alt="Bolsa plateada texturizada" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Bolsas</span>
+          <h3 class="producto-card__name">Bolsa Plateada Texturizada</h3>
+          <p class="producto-card__desc">Textura trenzada metálica. El accesorio que eleva cualquier outfit.</p>
+          <div class="producto-card__footer">
+            <span class="producto-card__price">$399</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bolsa Coach -->
+      <article class="producto-card" data-category="bolsas" data-reveal data-delay="60">
+        <span class="producto-card__badge producto-card__badge--oferta">Especial</span>
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/bolsa-coach.jpeg" alt="Bolsa Coach monograma" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Bolsas</span>
+          <h3 class="producto-card__name">Bolsa Coach Monograma</h3>
+          <p class="producto-card__desc">Estilo icónico con base de piel café y herrajes dorados.</p>
+          <div class="producto-card__footer">
+            <span class="producto-card__price">$450</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Máscaras -->
+      <article class="producto-card" data-category="cosmeticos" data-reveal data-delay="0">
+        <span class="producto-card__badge producto-card__badge--popular">Más vendido</span>
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/mascaras.jpeg" alt="Máscaras de pestañas Prosa" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Cosméticos</span>
+          <h3 class="producto-card__name">Máscara Prosa Maxi-Volumen</h3>
+          <p class="producto-card__desc">Fórmula contra agua con cepillo de silicón. ¡Pestañas de impacto!</p>
+          <div class="producto-card__footer">
+            <span class="producto-card__price">$46</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Fix Spray -->
+      <article class="producto-card" data-category="cosmeticos" data-reveal data-delay="60">
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/fix-spray.jpeg" alt="Make Up Fix Spray Saniye" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Cosméticos</span>
+          <h3 class="producto-card__name">Make Up Fix Spray Saniye</h3>
+          <p class="producto-card__desc">Fija tu maquillaje todo el día. Efecto hidratante y larga duración.</p>
+          <div class="producto-card__footer">
+            <span class="producto-card__price">$45</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Concealer -->
+      <article class="producto-card" data-category="cosmeticos" data-reveal data-delay="120">
+        <span class="producto-card__badge">$20 c/u</span>
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/concealer.jpeg" alt="Concealer M'lundo" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Cosméticos</span>
+          <h3 class="producto-card__name">Concealer Multi-Use M'lundo</h3>
+          <p class="producto-card__desc">Corrector de ojeras y manchas. Aplicador de esponja integrado.</p>
+          <div class="producto-card__footer">
+            <span class="producto-card__price">$20</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Relojes -->
+      <article class="producto-card" data-category="accesorios" data-reveal data-delay="0">
+        <span class="producto-card__badge producto-card__badge--nuevo">Nuevo</span>
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/relojes.jpeg" alt="Relojes y pulseras" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Accesorios</span>
+          <h3 class="producto-card__name">Relojes & Pulseras Rose Gold</h3>
+          <p class="producto-card__desc">Diseños florales y clásicos en tono rose gold. ¡Delicados y femeninos!</p>
+        </div>
+      </article>
+
+      <!-- Termos -->
+      <article class="producto-card" data-category="termos" data-reveal data-delay="0">
+        <span class="producto-card__badge producto-card__badge--popular">Popular</span>
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/termos.jpeg" alt="Termos Stanley style" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Termos</span>
+          <h3 class="producto-card__name">Termos Stanley Style</h3>
+          <p class="producto-card__desc">Acero inoxidable de doble pared. Disponibles en azul, gris, verde y rojo.</p>
+          <div class="producto-card__footer">
+            <span class="producto-card__price">$149</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Carteras Coach fun -->
+      <article class="producto-card" data-category="bolsas" data-reveal data-delay="60">
+        <span class="producto-card__badge">Divertidas</span>
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/carteras-coach.jpeg" alt="Carteras Coach divertidas" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Bolsas</span>
+          <h3 class="producto-card__name">Carteras Estampadas Coach</h3>
+          <p class="producto-card__desc">Diseños de cerezas y besos. ¡Para las que aman el estilo divertido!</p>
+          <div class="producto-card__footer">
+            <span class="producto-card__price">$250</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mochila Unibella -->
+      <article class="producto-card" data-category="bolsas" data-reveal data-delay="120">
+        <div class="producto-card__img-wrap">
+          <img class="producto-card__img" src="img/mochila-unibella.jpeg" alt="Mochila Unibella beige" />
+          <button class="producto-card__wish" aria-label="Favoritos"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="producto-card__info">
+          <span class="producto-card__category">Bolsas</span>
+          <h3 class="producto-card__name">Mochila Unibella Beige</h3>
+          <p class="producto-card__desc">Textura suave con detalles en plata. Cómoda y muy elegante.</p>
+          <div class="producto-card__footer">
+            <span class="producto-card__price">$420</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="productos__cta" data-reveal data-delay="100">
+      <p style="color:var(--text-soft);margin-bottom:20px;">¿Quieres ver más productos? ¡Síguenos en redes!</p>
+      <a href="https://www.instagram.com/heywappa/" target="_blank" rel="noopener" class="btn-primary">
+        <i class="fa-brands fa-instagram"></i> Ver en Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════ NOSOTROS ═══════════════════ -->
+<section class="nosotros" id="nosotros">
+  <div class="container">
+    <div class="nosotros__inner">
+
+      <div class="nosotros__visual" data-reveal="left">
+        <div class="nosotros__img-grid">
+          <div class="nosotros__img-item">
+            <img src="img/bolsa-negra-grande.jpeg" alt="Tienda Hey Wappa!" style="width:100%;height:100%;object-fit:cover;" />
+          </div>
+          <div class="nosotros__img-item">
+            <img src="img/mascaras.jpeg" alt="Cosméticos" style="width:100%;height:100%;object-fit:cover;" />
+          </div>
+          <div class="nosotros__img-item">
+            <img src="img/relojes.jpeg" alt="Accesorios" style="width:100%;height:100%;object-fit:cover;" />
+          </div>
+        </div>
+        <div class="nosotros__sticker">
+          <div class="nosotros__sticker-icon"><i class="fa-solid fa-heart"></i></div>
+          <div>
+            <strong>Hecho con amor</strong>
+            <span>Puruándiro, Mich.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nosotros__content" data-reveal="right">
+        <span class="section-tag"><i class="fa-solid fa-heart"></i> Nuestra historia</span>
+        <h2 class="section-title nosotros__title">
+          Somos <em>Hey Wappa!</em><br/>y amamos el estilo
+        </h2>
+        <p class="nosotros__text">
+          Hey Wappa! nació de la pasión por la moda accesible y auténtica en Puruándiro, Michoacán.
+          Creemos que cada mujer merece lucir increíble sin complicaciones.
+        </p>
+        <p class="nosotros__text">
+          Seleccionamos cada pieza con mucho cariño: desde bolsas que se convierten en tu mejor
+          accesorio hasta cosméticos que potencian tu belleza natural y termos que reflejan tu
+          personalidad. ¡Porque tú eres la protagonista!
+        </p>
+
+        <div class="nosotros__valores">
+          <div class="nosotros__valor">
+            <span class="nosotros__valor-icon"><i class="fa-solid fa-gem"></i></span>
+            <div class="nosotros__valor-title">Calidad real</div>
+            <div class="nosotros__valor-desc">Cada producto pasa nuestra selección personal.</div>
+          </div>
+          <div class="nosotros__valor">
+            <span class="nosotros__valor-icon"><i class="fa-solid fa-heart"></i></span>
+            <div class="nosotros__valor-title">Con amor</div>
+            <div class="nosotros__valor-desc">Empacamos cada pedido con mucho cariño.</div>
+          </div>
+          <div class="nosotros__valor">
+            <span class="nosotros__valor-icon"><i class="fa-solid fa-location-dot"></i></span>
+            <div class="nosotros__valor-title">Local y cercano</div>
+            <div class="nosotros__valor-desc">Estamos en Puruándiro, Michoacán. ¡Ven a visitarnos!</div>
+          </div>
+          <div class="nosotros__valor">
+            <span class="nosotros__valor-icon"><i class="fa-solid fa-star"></i></span>
+            <div class="nosotros__valor-title">Tu satisfacción</div>
+            <div class="nosotros__valor-desc">Estamos aquí para ti en cada paso.</div>
+          </div>
+        </div>
+
+        <a href="tel:4381127005" class="btn-primary">
+          <i class="fa-solid fa-phone"></i> 438 112 7005
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════ TESTIMONIOS ═══════════════════ -->
+<section class="testimonios" id="reseñas">
+  <div class="container">
+
+    <div class="testimonios__header" data-reveal>
+      <span class="section-tag"><i class="fa-solid fa-star"></i> Reseñas</span>
+      <h2 class="section-title">Lo que dicen<br/>nuestras wappas</h2>
+      <p class="section-subtitle">Cientos de clientas felices no pueden estar equivocadas</p>
+      <div class="testimonios__rating-wrap">
+        <span class="testimonios__stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </span>
+        <span class="testimonios__rating-num">5.0</span>
+        <span class="testimonios__rating-total">/ 5 · +500 reseñas</span>
+      </div>
+    </div>
+
+    <div class="testimonios__grid">
+
+      <article class="testimonio-card" data-reveal data-delay="0">
+        <div class="testimonio-card__stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="testimonio-card__text">"¡Me encantó mi bolsa! Llegó súper rápido y el empaque era muy bonito. La calidad superó mis expectativas. Ya estoy planeando mi próxima compra."</p>
+        <span class="testimonio-card__product">
+          <i class="fa-solid fa-bag-shopping"></i> Bolsa Grenobil Rosa
+        </span>
+        <div class="testimonio-card__divider"></div>
+        <div class="testimonio-card__author">
+          <div class="testimonio-card__avatar" style="background:linear-gradient(135deg,#fe6ca9,#e04d8a);">M</div>
+          <div>
+            <span class="testimonio-card__name">María G.</span>
+            <span class="testimonio-card__location"><i class="fa-solid fa-location-dot"></i> Puruándiro, Mich.</span>
+            <div class="testimonio-card__verified">
+              <i class="fa-solid fa-circle-check"></i> Compra verificada
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonio-card" data-reveal data-delay="80">
+        <div class="testimonio-card__stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="testimonio-card__text">"Llevo 3 compras con Hey Wappa! y cada vez mejor. Sus productos son únicos, a precios accesibles y con una atención increíble. ¡Son lo máximo!"</p>
+        <span class="testimonio-card__product">
+          <i class="fa-solid fa-pump-soap"></i> Máscara Prosa
+        </span>
+        <div class="testimonio-card__divider"></div>
+        <div class="testimonio-card__author">
+          <div class="testimonio-card__avatar" style="background:linear-gradient(135deg,#ffe066,#ffb800);">S</div>
+          <div>
+            <span class="testimonio-card__name">Sofía R.</span>
+            <span class="testimonio-card__location"><i class="fa-solid fa-location-dot"></i> Michoacán</span>
+            <div class="testimonio-card__verified">
+              <i class="fa-solid fa-circle-check"></i> Compra verificada
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonio-card" data-reveal data-delay="160">
+        <div class="testimonio-card__stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="testimonio-card__text">"Mi reloj rose gold es mi favorito ahora. Me lo pongo a diario y todo el mundo me pregunta dónde lo compré. ¡Definitivamente vuelvo!"</p>
+        <span class="testimonio-card__product">
+          <i class="fa-solid fa-clock"></i> Reloj Rose Gold
+        </span>
+        <div class="testimonio-card__divider"></div>
+        <div class="testimonio-card__author">
+          <div class="testimonio-card__avatar" style="background:linear-gradient(135deg,#7de8c8,#4ac9a8);">V</div>
+          <div>
+            <span class="testimonio-card__name">Valentina P.</span>
+            <span class="testimonio-card__location"><i class="fa-solid fa-location-dot"></i> Michoacán</span>
+            <div class="testimonio-card__verified">
+              <i class="fa-solid fa-circle-check"></i> Compra verificada
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="testimonios__cta" data-reveal data-delay="100">
+      <p>¿Ya eres parte de la familia Wappa? ¡Comparte tu experiencia!</p>
+      <a href="https://www.instagram.com/heywappa/" target="_blank" rel="noopener" class="btn-primary">
+        <i class="fa-brands fa-instagram"></i> Dejar reseña en Instagram
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════ CONTACTO ═══════════════════ -->
+<section class="contacto" id="contacto">
+  <div class="container">
+
+    <div class="contacto__header" data-reveal>
+      <span class="section-tag"><i class="fa-solid fa-envelope"></i> Contacto</span>
+      <h2 class="section-title">¿Lista para ser<br/>una Wappa?</h2>
+      <p class="section-subtitle">¡Visítanos o escríbenos! Estamos en Puruándiro, Michoacán</p>
+    </div>
+
+    <div class="contacto__grid">
+
+      <div class="contacto__info" data-reveal="left">
+        <h3 class="contacto__info-title">Encuéntranos</h3>
+        <p class="contacto__info-desc">
+          Síguenos en redes para ver los últimos lanzamientos, o llámanos directamente.
+          ¡Estamos aquí para hacer tu día más colorido!
+        </p>
+
+        <div class="contacto__redes">
+          <a href="tel:4381127005" class="contacto__red contacto__red--telefono">
+            <div class="contacto__red-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="contacto__red-info">
+              <span class="contacto__red-name">Teléfono</span>
+              <span class="contacto__red-handle">438 112 7005</span>
+            </div>
+            <span class="contacto__red-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="https://www.instagram.com/heywappa/" target="_blank" rel="noopener" class="contacto__red contacto__red--instagram">
+            <div class="contacto__red-icon"><i class="fa-brands fa-instagram"></i></div>
+            <div class="contacto__red-info">
+              <span class="contacto__red-name">Instagram</span>
+              <span class="contacto__red-handle">@heywappa</span>
+            </div>
+            <span class="contacto__red-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a href="https://www.facebook.com/heywappa" target="_blank" rel="noopener" class="contacto__red contacto__red--facebook">
+            <div class="contacto__red-icon"><i class="fa-brands fa-facebook-f"></i></div>
+            <div class="contacto__red-info">
+              <span class="contacto__red-name">Facebook</span>
+              <span class="contacto__red-handle">Hey Wappa!</span>
+            </div>
+            <span class="contacto__red-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+
+        <div class="contacto__extras">
+          <div class="contacto__extra">
+            <span class="contacto__extra-icon"><i class="fa-solid fa-location-dot"></i></span>
+            <div class="contacto__extra-title">Ubicación</div>
+            <div class="contacto__extra-text">Puruándiro, Michoacán</div>
+          </div>
+          <div class="contacto__extra">
+            <span class="contacto__extra-icon"><i class="fa-solid fa-comments"></i></span>
+            <div class="contacto__extra-title">Atención</div>
+            <div class="contacto__extra-text">Respondemos rápido</div>
+          </div>
+          <div class="contacto__extra">
+            <span class="contacto__extra-icon"><i class="fa-solid fa-rotate"></i></span>
+            <div class="contacto__extra-title">Cambios</div>
+            <div class="contacto__extra-text">Fácil y sin complicaciones</div>
+          </div>
+        </div>
+
+        <div class="contacto__map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3753.234!2d-101.5132627!3d20.0923987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842c51bd2c5b855b%3A0x8b10e50c8c2453cd!2sHey%20Wappa!!5e0!3m2!1ses!2smx!4v1"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación Hey Wappa! en Google Maps">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="contacto__form-wrap" data-reveal="right">
+        <h3 class="contacto__form-title">Envíanos un mensaje <i class="fa-solid fa-envelope" style="color:var(--pink);"></i></h3>
+        <form class="contacto__form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="nombre">Nombre</label>
+              <input class="form-input" type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contacto-input">Correo / Tel</label>
+              <input class="form-input" type="text" id="contacto-input" name="contacto" placeholder="correo o teléfono" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="interes">Me interesa</label>
+            <select class="form-select" id="interes" name="interes">
+              <option value="">Selecciona una opción</option>
+              <option value="bolsas">Bolsas</option>
+              <option value="cosmeticos">Cosméticos</option>
+              <option value="accesorios">Accesorios</option>
+              <option value="termos">Termos</option>
+              <option value="todo">Todo me interesa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mensaje">Mensaje</label>
+            <textarea class="form-textarea" id="mensaje" name="mensaje" placeholder="¡Cuéntanos qué necesitas!" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit">
+            <i class="fa-solid fa-paper-plane"></i> Enviar mensaje
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+
+        <div class="footer__brand">
+          <div class="footer__logo">Hey Wappa!</div>
+          <p class="footer__tagline">
+            Tu estilo, tu energía, tu Wappa.<br/>
+            Bolsas, cosméticos y accesorios en Puruándiro, Michoacán.
+          </p>
+          <div class="footer__social-row">
+            <a href="https://www.instagram.com/heywappa/" target="_blank" rel="noopener" class="footer__social-btn" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/heywappa" target="_blank" rel="noopener" class="footer__social-btn" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="tel:4381127005" class="footer__social-btn" aria-label="Teléfono">
+              <i class="fa-solid fa-phone"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer__col-title">Navegación</div>
+          <ul class="footer__links">
+            <li><a href="#inicio"    class="footer__link">Inicio</a></li>
+            <li><a href="#productos" class="footer__link">Productos</a></li>
+            <li><a href="#nosotros"  class="footer__link">Nosotros</a></li>
+            <li><a href="#reseñas"   class="footer__link">Reseñas</a></li>
+            <li><a href="#contacto"  class="footer__link">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer__col-title">Categorías</div>
+          <ul class="footer__links">
+            <li><a href="#productos" class="footer__link"><i class="fa-solid fa-bag-shopping"></i> Bolsas</a></li>
+            <li><a href="#productos" class="footer__link"><i class="fa-solid fa-pump-soap"></i> Cosméticos</a></li>
+            <li><a href="#productos" class="footer__link"><i class="fa-solid fa-clock"></i> Accesorios</a></li>
+            <li><a href="#productos" class="footer__link"><i class="fa-solid fa-mug-hot"></i> Termos</a></li>
+          </ul>
+          <div class="footer__col-title" style="margin-top:20px;">Contacto</div>
+          <ul class="footer__links">
+            <li><a href="tel:4381127005" class="footer__link"><i class="fa-solid fa-phone"></i> 438 112 7005</a></li>
+            <li><a href="https://www.instagram.com/heywappa/" target="_blank" class="footer__link"><i class="fa-brands fa-instagram"></i> @heywappa</a></li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="footer__divider"></div>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 Hey Wappa!</p>
+        <p class="footer__made">Desarrollado por 🐧 <a href="https://pingueb.com.mx" target="_blank" rel="noopener">Pingüeb</a></p>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<script src="js/main.js"></script>
+<script>
+  // Scroll progress
+  const progressBar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const scrollTop  = window.scrollY;
+    const docHeight  = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+  }, { passive: true });
+</script>
+</body>
+</html>
